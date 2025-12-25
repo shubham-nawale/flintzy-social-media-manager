@@ -1,11 +1,10 @@
-package com.flintzy.social_media_manager.user.entity;
+package com.flintzy.socialmedia.user.entity;
 
-import com.flintzy.social_media_manager.common.AuthProvider;
+import com.flintzy.socialmedia.common.AuthProvider;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity

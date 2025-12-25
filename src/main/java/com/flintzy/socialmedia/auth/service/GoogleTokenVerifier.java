@@ -1,6 +1,6 @@
-package com.flintzy.social_media_manager.auth.service;
+package com.flintzy.socialmedia.auth.service;
 
-import com.flintzy.social_media_manager.auth.dto.GoogleTokenInfo;
+import com.flintzy.socialmedia.auth.dto.GoogleTokenInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

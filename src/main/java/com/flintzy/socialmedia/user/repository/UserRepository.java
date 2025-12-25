@@ -1,7 +1,7 @@
-package com.flintzy.social_media_manager.user.repository;
+package com.flintzy.socialmedia.user.repository;
 
-import com.flintzy.social_media_manager.common.AuthProvider;
-import com.flintzy.social_media_manager.user.entity.User;
+import com.flintzy.socialmedia.common.AuthProvider;
+import com.flintzy.socialmedia.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

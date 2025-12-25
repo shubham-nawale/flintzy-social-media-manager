@@ -1,4 +1,4 @@
-package com.flintzy.social_media_manager.security;
+package com.flintzy.socialmedia.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

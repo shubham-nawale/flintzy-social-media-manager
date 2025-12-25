@@ -1,4 +1,4 @@
-package com.flintzy.social_media_manager.auth.dto;
+package com.flintzy.socialmedia.auth.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

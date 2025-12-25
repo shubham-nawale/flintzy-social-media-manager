@@ -1,13 +1,13 @@
-package com.flintzy.social_media_manager.auth.controller;
+package com.flintzy.socialmedia.auth.controller;
 
-import com.flintzy.social_media_manager.auth.dto.AuthResponse;
-import com.flintzy.social_media_manager.auth.dto.GoogleLoginRequest;
-import com.flintzy.social_media_manager.auth.dto.GoogleTokenInfo;
-import com.flintzy.social_media_manager.auth.service.GoogleTokenVerifier;
-import com.flintzy.social_media_manager.common.AuthProvider;
-import com.flintzy.social_media_manager.security.JwtUtil;
-import com.flintzy.social_media_manager.user.entity.User;
-import com.flintzy.social_media_manager.user.repository.UserRepository;
+import com.flintzy.socialmedia.auth.dto.AuthResponse;
+import com.flintzy.socialmedia.auth.dto.GoogleLoginRequest;
+import com.flintzy.socialmedia.auth.dto.GoogleTokenInfo;
+import com.flintzy.socialmedia.auth.service.GoogleTokenVerifier;
+import com.flintzy.socialmedia.common.AuthProvider;
+import com.flintzy.socialmedia.security.JwtUtil;
+import com.flintzy.socialmedia.user.entity.User;
+import com.flintzy.socialmedia.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

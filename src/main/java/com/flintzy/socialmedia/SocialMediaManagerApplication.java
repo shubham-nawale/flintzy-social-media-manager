@@ -1,4 +1,4 @@
-package com.flintzy.social_media_manager;
+package com.flintzy.socialmedia;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

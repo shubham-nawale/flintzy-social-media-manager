@@ -1,4 +1,4 @@
-package com.flintzy.social_media_manager;
+package com.flintzy.socialmedia;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
