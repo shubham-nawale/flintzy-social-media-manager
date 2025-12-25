@@ -1,5 +1,7 @@
 package com.flintzy.socialmedia.facebook.service;
 
+import com.flintzy.socialmedia.common.exception.ResourceNotFoundException;
+import com.flintzy.socialmedia.common.exception.UnauthorizedActionException;
 import com.flintzy.socialmedia.facebook.client.FacebookGraphClient;
 import com.flintzy.socialmedia.facebook.entity.FacebookPage;
 import com.flintzy.socialmedia.facebook.repository.FacebookPageRepository;
@@ -18,10 +20,10 @@ public class FacebookPostService {
     public void publishPost(Long userId, String pageId, String message) {
 
         FacebookPage page = facebookPageRepository.findByPageId(pageId)
-                .orElseThrow(() -> new RuntimeException("Page not linked"));
+                .orElseThrow(() -> new ResourceNotFoundException("Facebook page not linked with user"));
 
         if (!page.getSocialAccount().getUser().getId().equals(userId)) {
-            throw new RuntimeException("Unauthorized page access");
+            throw new UnauthorizedActionException("You do not own this Facebook page");
         }
 
         graphClient.publishPost(

@@ -1,6 +1,7 @@
 package com.flintzy.socialmedia.facebook.service;
 
 import com.flintzy.socialmedia.common.SocialPlatform;
+import com.flintzy.socialmedia.common.exception.ResourceNotFoundException;
 import com.flintzy.socialmedia.facebook.client.FacebookGraphClient;
 import com.flintzy.socialmedia.facebook.dto.FacebookPageResponse;
 import com.flintzy.socialmedia.facebook.entity.FacebookPage;
@@ -29,7 +30,7 @@ public class FacebookLinkService {
     public List<FacebookPageResponse> linkPages(Long userId, String userAccessToken) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User Not Found"));
 
         SocialAccount socialAccount =
                 socialAccountRepository.findByUserAndPlatform(user, SocialPlatform.FACEBOOK)
