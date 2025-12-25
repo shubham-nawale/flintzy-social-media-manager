@@ -1,7 +1,12 @@
 package com.flintzy.socialmedia.facebook.client;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
@@ -27,4 +32,22 @@ public class FacebookGraphClient {
 
         return (List<Map<String, Object>>) response.get("data");
     }
+
+    public void publishPost(String pageId, String pageAccessToken, String message) {
+
+        String url = "https://graph.facebook.com/v24.0/" + pageId + "/feed";
+
+        MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
+        body.add("message", message);
+        body.add("access_token", pageAccessToken);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+
+        HttpEntity<MultiValueMap<String, String>> request =
+                new HttpEntity<>(body, headers);
+
+        restTemplate.postForObject(url, request, String.class);
+    }
+
 }

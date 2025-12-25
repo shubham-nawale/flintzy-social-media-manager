@@ -27,7 +27,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
-        SecurityContextHolder.clearContext();
 
         String header = request.getHeader("Authorization");
 

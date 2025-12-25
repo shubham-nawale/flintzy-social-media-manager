@@ -33,6 +33,11 @@ public class FacebookLinkService {
 
         SocialAccount socialAccount =
                 socialAccountRepository.findByUserAndPlatform(user, SocialPlatform.FACEBOOK)
+                        .map(existing -> {
+                            existing.setUserAccessToken(userAccessToken);
+                            existing.setTokenExpiresAt(null); // optional
+                            return socialAccountRepository.save(existing);
+                        })
                         .orElseGet(() -> socialAccountRepository.save(
                                 SocialAccount.builder()
                                         .user(user)
@@ -41,6 +46,7 @@ public class FacebookLinkService {
                                         .createdAt(LocalDateTime.now())
                                         .build()
                         ));
+
 
         List<Map<String, Object>> pages =
                 graphClient.fetchUserPages(userAccessToken);
@@ -52,6 +58,11 @@ public class FacebookLinkService {
             String pageAccessToken = (String) page.get("access_token");
 
             facebookPageRepository.findByPageId(pageId)
+                    .map(existing -> {
+                        existing.setPageAccessToken(pageAccessToken);
+                        existing.setPageName(pageName);
+                        return facebookPageRepository.save(existing);
+                    })
                     .orElseGet(() -> facebookPageRepository.save(
                             FacebookPage.builder()
                                     .socialAccount(socialAccount)
@@ -60,6 +71,7 @@ public class FacebookLinkService {
                                     .pageAccessToken(pageAccessToken)
                                     .build()
                     ));
+
 
             return new FacebookPageResponse(pageId, pageName);
 
