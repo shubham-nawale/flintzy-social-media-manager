@@ -9,10 +9,7 @@ import com.flintzy.social_media_manager.security.JwtUtil;
 import com.flintzy.social_media_manager.user.entity.User;
 import com.flintzy.social_media_manager.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth")
